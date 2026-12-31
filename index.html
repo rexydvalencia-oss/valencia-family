@@ -24,6 +24,101 @@
       transition: background 0.4s ease;
     }
 
+    /* Interactive Opening Envelope Overlay */
+    #envelope-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #1b2242 0%, #0a0c1a 70%, #05060d 100%);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, rgba(28, 34, 62, 0.96), rgba(14, 17, 34, 0.98));
+      border: 1px solid rgba(245, 201, 107, 0.55);
+      border-radius: 16px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(245, 201, 107, 0.14);
+    }
+
+    .envelope-seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 22px auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5c96b, #c9922c);
+      color: #101326;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(245, 201, 107, 0.35);
+      letter-spacing: 1px;
+    }
+
+    .envelope-card .env-sub {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #f5c96b;
+      margin-bottom: 10px;
+    }
+
+    .envelope-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 5vw, 32px);
+      color: #ffffff;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .envelope-card p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #dfd8ca;
+      margin-bottom: 28px;
+    }
+
+    .open-env-btn {
+      background: linear-gradient(90deg, #f5c96b, #e3a73b);
+      color: #101326;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 201, 107, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-env-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 201, 107, 0.5);
+    }
+
     /* Fullscreen Background Fireworks Canvas */
     #fireworks-canvas {
       position: fixed;
@@ -65,6 +160,41 @@
       z-index: 10;
     }
 
+    /* TV Mode Top-Right Controls (Exit TV + Test NYE) */
+    #tv-top-controls {
+      display: none;
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      gap: 10px;
+      z-index: 990;
+    }
+
+    body.tv-mode #tv-top-controls {
+      display: flex;
+    }
+
+    .tv-control-btn {
+      background: rgba(13, 16, 33, 0.55);
+      color: #ffd97d;
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .tv-control-btn:hover {
+      opacity: 1;
+      background: rgba(245, 201, 107, 0.22);
+    }
+
     /* Midnight Greeting Banner */
     #midnight-banner {
       display: none;
@@ -73,11 +203,11 @@
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
       width: 90%;
-      max-width: 640px;
-      background: rgba(13, 16, 33, 0.94);
+      max-width: 680px;
+      background: rgba(13, 16, 33, 0.95);
       border: 2px solid #f5c96b;
       box-shadow: 0 0 60px rgba(245, 201, 107, 0.55);
-      padding: 40px 32px;
+      padding: 44px 32px;
       text-align: center;
       z-index: 980;
       border-radius: 16px;
@@ -96,17 +226,18 @@
 
     #midnight-banner h2 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(26px, 5vw, 46px);
+      font-size: clamp(24px, 4.8vw, 42px);
       letter-spacing: 3px;
       color: #ffd97d;
       text-shadow: 0 0 24px rgba(255, 217, 125, 0.8);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      line-height: 1.25;
     }
 
     #midnight-banner p {
       font-size: clamp(14px, 2.5vw, 16px);
       color: #f8f5ef;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     #midnight-banner button {
@@ -172,6 +303,17 @@
       margin-bottom: 54px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
       transition: all 0.4s ease;
+    }
+
+    /* Big Title shown inside Countdown Panel in TV Mode */
+    .tv-family-title {
+      display: none;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(32px, 6vw, 62px);
+      letter-spacing: 4px;
+      color: #ffffff;
+      text-shadow: 0 0 28px rgba(245, 201, 107, 0.45);
+      margin-bottom: 10px;
     }
 
     .countdown-label {
@@ -255,8 +397,12 @@
     body.tv-mode .letters-grid,
     body.tv-mode footer,
     body.tv-mode .audio-player,
-    body.tv-mode #secret-test-btn {
+    body.tv-mode .panel-controls {
       display: none !important;
+    }
+
+    body.tv-mode .tv-family-title {
+      display: block;
     }
 
     body.tv-mode .container {
@@ -270,22 +416,23 @@
 
     body.tv-mode .countdown-panel {
       width: 100%;
-      max-width: 960px;
-      padding: 64px 40px;
+      max-width: 980px;
+      padding: 58px 40px;
       margin-bottom: 0;
       background: rgba(13, 16, 33, 0.45);
       border-color: rgba(245, 201, 107, 0.3);
     }
 
     body.tv-mode .countdown-label {
-      font-size: 18px;
-      letter-spacing: 5px;
-      margin-bottom: 36px;
+      font-size: clamp(14px, 2vw, 18px);
+      letter-spacing: 4px;
+      margin-bottom: 34px;
     }
 
     body.tv-mode .countdown-grid {
       max-width: 860px;
       gap: 24px;
+      margin-bottom: 0;
     }
 
     body.tv-mode .time-box {
@@ -294,20 +441,6 @@
 
     body.tv-mode .time-box .num {
       font-size: clamp(44px, 8vw, 76px);
-    }
-
-    body.tv-mode .tv-btn {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      opacity: 0.25;
-      font-size: 11px;
-      padding: 6px 14px;
-      z-index: 960;
-    }
-
-    body.tv-mode .tv-btn:hover {
-      opacity: 0.9;
     }
 
     /* Section Headings */
@@ -575,27 +708,6 @@
       accent-color: #f5c96b;
     }
 
-    /* Discreet NYE Test Dot (hidden when mirroring in TV Mode) */
-    #secret-test-btn {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: rgba(245, 201, 107, 0.25);
-      border: 1px solid rgba(245, 201, 107, 0.35);
-      opacity: 0.18;
-      cursor: pointer;
-      z-index: 900;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    #secret-test-btn:hover {
-      opacity: 0.9;
-      transform: scale(1.25);
-    }
-
     footer {
       text-align: center;
       font-size: 11.5px;
@@ -674,11 +786,6 @@
         padding: 9px 16px;
       }
 
-      #secret-test-btn {
-        bottom: 72px;
-        left: 14px;
-      }
-
       .lightbox-nav {
         width: 38px;
         height: 38px;
@@ -689,16 +796,30 @@
 </head>
 <body>
 
+  <!-- OPENING ENVELOPE SCREEN (AUTOPLAYS MUSIC ON CLICK) -->
+  <div id="envelope-overlay">
+    <div class="envelope-card">
+      <div class="envelope-seal">VF</div>
+      <div class="env-sub">Est. 1979 &bull; San Rafael, Bulacan</div>
+      <h2>The Valencia Family</h2>
+      <p>You have a New Year letter and memories waiting inside.</p>
+      <button class="open-env-btn" onclick="openEnvelope()">Open Letter</button>
+    </div>
+  </div>
+
   <div class="stars"></div>
   <canvas id="fireworks-canvas"></canvas>
 
-  <!-- DISCREET NYE REHEARSAL TEST DOT -->
-  <button id="secret-test-btn" title="Test NYE Finale" onclick="runFullTest()"></button>
+  <!-- TOP-RIGHT TV MODE CONTROLS (ONLY VISIBLE IN TV MODE) -->
+  <div id="tv-top-controls">
+    <button class="tv-control-btn" onclick="runFullTest()">Test NYE</button>
+    <button class="tv-control-btn" onclick="toggleTVMode()">Exit TV</button>
+  </div>
 
   <!-- MIDNIGHT GREETING BANNER -->
   <div id="midnight-banner">
-    <h2>HAPPY NEW YEAR FAMILY!!</h2>
-    <p>Wishing Mama, Dad, Tita Camille, Chloe, Simmon, and everyone love, good health, and brighter days in 2027.</p>
+    <h2>HAPPY NEW YEAR FROM THE VALENCIA FAMILY</h2>
+    <p>Wishing everyone love, good health, and brighter days in 2027.</p>
     <button onclick="dismissMidnight()">Celebrate</button>
   </div>
 
@@ -715,6 +836,7 @@
 
     <!-- NEW YEAR COUNTDOWN -->
     <section class="countdown-panel">
+      <h2 class="tv-family-title">The Valencia Family</h2>
       <div class="countdown-label">Countdown to New Year 2027 &bull; Philippine Standard Time</div>
       <div class="countdown-grid">
         <div class="time-box">
@@ -735,7 +857,8 @@
         </div>
       </div>
       <div class="panel-controls">
-        <button class="tv-btn" id="tv-mode-btn" onclick="toggleTVMode()">TV Mode</button>
+        <button class="tv-btn" onclick="toggleTVMode()">TV Mode</button>
+        <button class="tv-btn" onclick="runFullTest()">Test NYE</button>
       </div>
     </section>
 
@@ -848,6 +971,19 @@
   </div>
 
   <script>
+    const audio = document.getElementById('bg-music');
+    const playBtn = document.getElementById('play-btn');
+    audio.volume = 0.6;
+
+    /* Opening Envelope — Unlocks & Autoplays Music */
+    function openEnvelope() {
+      document.getElementById('envelope-overlay').classList.add('hidden');
+      audio.play().then(() => {
+        playBtn.textContent = 'Pause';
+      }).catch(() => {});
+      createBurst(window.innerWidth * 0.5, window.innerHeight * 0.35);
+    }
+
     /* Gallery Lightbox + Prev/Next + Swipe */
     const cards = Array.from(document.querySelectorAll('.photo-card'));
     let currentIndex = 0;
@@ -904,18 +1040,19 @@
     /* TV / Ambient Display Mode */
     function toggleTVMode() {
       const active = document.body.classList.toggle('tv-mode');
-      document.getElementById('tv-mode-btn').textContent = active ? 'Exit TV' : 'TV Mode';
       if (active) {
         fireworksActive = true;
         if (!launchInterval) startAutoFireworks();
+      } else {
+        if (!document.getElementById('midnight-banner').classList.contains('active')) {
+          fireworksActive = false;
+          clearInterval(launchInterval);
+          launchInterval = null;
+        }
       }
     }
 
     /* Audio Controls */
-    const audio = document.getElementById('bg-music');
-    const playBtn = document.getElementById('play-btn');
-    audio.volume = 0.6;
-
     function toggleAudio() {
       if (audio.paused) {
         audio.play().then(() => {
@@ -1043,7 +1180,7 @@
 
     /* Interactive Tap/Click Anywhere to Launch a Firework */
     document.addEventListener('click', (e) => {
-      if (e.target.closest('button, input, .photo-card, #lightbox, .audio-player, #midnight-banner')) {
+      if (e.target.closest('button, input, .photo-card, #lightbox, .audio-player, #midnight-banner, #envelope-overlay')) {
         return;
       }
       createBurst(e.clientX, e.clientY);
@@ -1063,7 +1200,6 @@
       if (!launchInterval) startAutoFireworks();
     }
 
-    /* Full NYE Rehearsal (from the discreet dot) */
     function runFullTest() {
       if (audio.paused) {
         audio.play().then(() => {
